@@ -725,6 +725,31 @@
         .hero-orbit { display: none; }
         .hero-proof { display: none; }
       }
+
+      /* ---------- Mobile hero recompose: face between name and actions ---------- */
+      /* Phil's verdict (Jan 1): the portrait parked UNDER the two CTA
+         buttons looked wrong, with a dead gap before it. On phones the
+         hero now reads as one composed screen — headline, tagline,
+         portrait, then the actions tight beneath the face — and the
+         lede follows below. .hero-inner becomes display:contents so
+         its children and the portrait order as one flex stack; the old
+         100svh min-height box (whose slack the gap fed on) goes away. */
+      @media (max-width: 900px) {
+        .hero-layout { display: flex; flex-direction: column; align-items: stretch; }
+        .hero-inner { display: contents; }
+        .hero-where { order: 1; }
+        .hero h1 { order: 2; }
+        .hero-role { order: 3; }
+        .hero-portrait { order: 4; margin: 4px auto 0; }
+        .hero-actions { order: 5; margin-top: 16px; }
+        .hero-lede { order: 6; margin: 22px 0 0; }
+      }
+      @media (max-width: 720px) {
+        .hero-layout { padding-top: 14px; padding-bottom: 30px; }
+        .hero-role { margin-bottom: 12px; }
+        .hero-portrait { width: min(242px, 68%); margin-top: 2px; }
+        .hero-actions { margin-top: 14px; padding-top: 0; }
+      }
     </style>
   </head>
   <body>
