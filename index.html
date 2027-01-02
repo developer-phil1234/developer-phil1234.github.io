@@ -294,7 +294,8 @@
       .marquee-track span::after { content: "◆"; font-size: 0.55rem; color: var(--gold-soft); }
       @keyframes marqueeMove { to { transform: translateX(-50%); } }
       .proof b { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 1.45rem; color: #fff; line-height: 1.15; }
-      .proof span { font-size: 0.86rem; color: #cfc5ae; }
+      .proof > span { font-size: 0.86rem; color: #cfc5ae; }
+      .proof b span { font-size: inherit; font-family: inherit; }
       @media (max-width: 820px) { .hero-proof { grid-template-columns: repeat(2, 1fr); } }
 
       /* ---------- Sections ---------- */
